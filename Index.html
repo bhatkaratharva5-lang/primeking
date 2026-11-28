@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PrimeKing Link • Private Admin Dashboard</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: #050507; color: #f3f4f6; min-height: 100vh; padding: 18px 14px; }
+    .container { max-width: 600px; margin: 0 auto; }
+
+    .login-box {
+      max-width: 380px; margin: 60px auto; background: #0e1017;
+      border: 1px solid rgba(0, 240, 255, 0.35); border-radius: 20px;
+      padding: 28px 22px; text-align: center;
+    }
+    .login-box h1 { color: #00f0ff; font-size: 1.5rem; margin-bottom: 6px; }
+    .login-box p { color: #9ca3af; font-size: 0.85rem; margin-bottom: 18px; }
+
+    .topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+    .topbar h1 { font-size: 1.35rem; color: #00f0ff; }
+    .logout-btn {
+      background: #181c26; border: 1px solid #2c3344; color: #9ca3af;
+      padding: 6px 12px; border-radius: 8px; font-size: 0.78rem; cursor: pointer;
+    }
+    .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
+    .stat-card {
+      background: linear-gradient(145deg, #0f131d, #0a0d14);
+      border: 1px solid #222736; border-radius: 14px; padding: 14px;
+    }
+    .stat-label { font-size: 0.75rem; color: #9ca3af; text-transform: uppercase; }
+    .stat-val { font-size: 1.5rem; font-weight: 800; color: #00f0ff; margin-top: 4px; }
+
+    .card {
+      background: #0e1017; border: 1px solid #222736;
+      border-radius: 16px; padding: 18px; margin-bottom: 16px;
+    }
+    .card h2 { font-size: 1rem; margin-bottom: 12px; color: #fff; }
+    input[type="text"], input[type="url"], input[type="password"] {
+      width: 100%; padding: 11px 12px; border-radius: 10px;
+      border: 1px solid #262b38; background: #07090d;
+      color: #fff; font-size: 0.9rem; margin-bottom: 10px;
+    }
+    input:focus { outline: none; border-color: #00f0ff; }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .btn-primary {
+      width: 100%; padding: 12px; border: none; border-radius: 10px;
+      background: #00f0ff; color: #050507; font-weight: 800;
+      font-size: 0.92rem; cursor: pointer;
+    }
+
+    .link-item {
+      background: #080a0f; border: 1px solid #1f2433; border-radius: 12px;
+      padding: 13px; margin-top: 10px;
+    }
+    .link-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .link-title { font-weight: 700; font-size: 0.92rem; color: #f9fafb; }
+    .click-badge {
+      background: rgba(34, 197, 94, 0.15); color: #22c55e;
+      font-size: 0.75rem; font-weight: 800; padding: 3px 8px; border-radius: 999px;
+      white-space: nowrap;
+    }
+    .short-href {
+      display: block; color: #00f0ff; font-size: 0.85rem; font-weight: 600;
+      margin: 5px 0 3px; word-break: break-all; text-decoration: none;
+    }
+    .orig-url { font-size: 0.75rem; color: #6b7280; word-break: break-all; margin-bottom: 10px; }
+    .actions { display: flex; gap: 8px; }
+    .act-btn {
+      flex: 1; padding: 7px; border-radius: 8px; border: none;
+      font-size: 0.78rem; font-weight: 700; cursor: pointer;
+    }
+    .copy-act { background: #1c2433; color: #00f0ff; }
+    .del-act { background: rgba(239, 68, 68, 0.15); color: #f87171; }
+    .nav-links { display: flex; gap: 10px; margin-bottom: 16px; font-size: 0.8rem; flex-wrap: wrap; }
+    .nav-links a { color: #9ca3af; text-decoration: none; background: #0e1017; padding: 6px 12px; border-radius: 8px; border: 1px solid #222736; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- PIN LOCK SCREEN -->
+    <div id="loginView" class="login-box">
+      <h1>👑 PrimeKing Link</h1>
+      <p>Private Admin Dashboard • Enter your PIN to manage links.</p>
+      <input type="password" id="pinInput" placeholder="Enter Admin PIN" />
+      <button class="btn-primary" onclick="unlockDashboard()">Unlock Dashboard →</button>
+    </div>
+
+    <!-- PRIVATE ADMIN DASHBOARD -->
+    <div id="dashboardView" style="display:none;">
+      <div class="topbar">
+        <h1>👑 PrimeKing Admin</h1>
+        <button class="logout-btn" onclick="logout()">Lock 🔒</button>
+      </div>
+
+      <div class="nav-links">
+        <a href="/ads-advisor.html">📊 Ads Advisor</a>
+        <a href="https://t.me/AmazonFlipkartLootAlert" target="_blank">🔥 Loot Channel</a>
+        <a href="https://t.me/PrimeMovieHub_Official" target="_blank">🎬 Movie Channel</a>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-label">Total Short Links</div>
+          <div class="stat-val" id="statLinks">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Total Redirect Clicks</div>
+          <div class="stat-val" id="statClicks" style="color:#22c55e;">0</div>
+        </div>
+      </div>
+
+      <!-- Create Link Card -->
+      <div class="card">
+        <h2>➕ Create New Short Link</h2>
+        <input type="url" id="targetUrl" placeholder="Destination URL (https://...)" required />
+        <div class="row-2">
+          <input type="text" id="linkTitle" placeholder="Label (e.g. Pushpa 2 HD)" />
+          <input type="text" id="customAlias" placeholder="Alias (e.g. pushpa2)" maxlength="20" />
+        </div>
+        <button class="btn-primary" id="createBtn" onclick="createLink()">Create & Copy Short Link</button>
+      </div>
+
+      <!-- Live Ad & Redirect Settings Card -->
+      <div class="card">
+        <h2>⚡ Live Ad & Redirect Settings (No File Edit Needed)</h2>
+        <input type="url" id="cfgLoot" placeholder="Loot Channel / Affiliate Redirect URL" />
+        <input type="url" id="cfgMovie" placeholder="Movie Channel URL" />
+        <div class="row-2">
+          <input type="text" id="cfgMonetagSrc" placeholder="Monetag Script URL (optional)" />
+          <input type="text" id="cfgMonetagZone" placeholder="Monetag Zone ID (optional)" />
+        </div>
+        <label style="display:flex;align-items:center;gap:8px;font-size:0.85rem;color:#d1d5db;margin-bottom:12px;cursor:pointer;">
+          <input type="checkbox" id="cfgMonetagOn" style="width:auto;margin:0;" />
+          Enable Monetag Auto-Ads Across All Pages
+        </label>
+        <button class="btn-primary" style="background:#22c55e;" onclick="saveSettings()">Save Live Settings ✓</button>
+      </div>
+
+      <!-- Manage Links Card -->
+      <div class="card">
+        <h2>📋 Your Shortened Links</h2>
+        <input type="text" id="searchBox" placeholder="Search by title, alias, or URL..." oninput="renderLinks()" />
+        <div id="linksContainer"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const API_URL = "YOUR_WORKER_URL"; // e.g., https://primeking-api.yourname.workers.dev
+    let allLinks = [];
+
+    function getPin() {
+      return localStorage.getItem("primeking_pin") || "";
+    }
+
+    async function unlockDashboard() {
+      const pin = document.getElementById("pinInput").value.trim();
+      if (!pin) return alert("Enter your Admin PIN");
+      localStorage.setItem("primeking_pin", pin);
+      await loadDashboard();
+    }
+
+    function logout() {
+      localStorage.removeItem("primeking_pin");
+      location.reload();
+    }
+
+    async function loadSettings() {
+      try {
+        const res = await fetch(`${API_URL}/api/settings`);
+        const cfg = await res.json();
+        document.getElementById("cfgLoot").value = cfg.lootUrl || "";
+        document.getElementById("cfgMovie").value = cfg.movieUrl || "";
+        document.getElementById("cfgMonetagSrc").value = cfg.monetagSrc || "";
+        document.getElementById("cfgMonetagZone").value = cfg.monetagZone || "";
+        document.getElementById("cfgMonetagOn").checked = !!cfg.monetagEnabled;
+      } catch (e) {}
+    }
+
+    async function saveSettings() {
+      const payload = {
+        lootUrl: document.getElementById("cfgLoot").value.trim(),
+        movieUrl: document.getElementById("cfgMovie").value.trim(),
+        monetagSrc: document.getElementById("cfgMonetagSrc").value.trim(),
+        monetagZone: document.getElementById("cfgMonetagZone").value.trim(),
+        monetagEnabled: document.getElementById("cfgMonetagOn").checked
+      };
+      const res = await fetch(`${API_URL}/api/settings`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "X-Admin-Pin": getPin() },
+        body: JSON.stringify(payload)
+      });
+      if (res.ok) alert("✅ Live settings saved! Active immediately across all pages.");
+    }
+
+    async function loadDashboard() {
+      const pin = getPin();
+      if (!pin) return;
+
+      try {
+        const res = await fetch(`${API_URL}/api/list`, {
+          headers: { "X-Admin-Pin": pin }
+        });
+
+        if (res.status === 401) {
+          localStorage.removeItem("primeking_pin");
+          alert("Wrong Admin PIN!");
+          return;
+        }
+
+        const data = await res.json();
+        document.getElementById("loginView").style.display = "none";
+        document.getElementById("dashboardView").style.display = "block";
+
+        document.getElementById("statLinks").textContent = data.totalLinks;
+        document.getElementById("statClicks").textContent = data.totalClicks;
+        allLinks = data.links || [];
+        renderLinks();
+        await loadSettings();
+      } catch (e) {
+        alert("Cannot reach Worker API. Make sure API_URL is updated.");
+      }
+    }
+
+    async function createLink() {
+      const target = document.getElementById("targetUrl").value.trim();
+      const title = document.getElementById("linkTitle").value.trim();
+      const alias = document.getElementById("customAlias").value.trim();
+      const btn = document.getElementById("createBtn");
+
+      if (!target || !target.startsWith("http")) return alert("Enter a valid URL (https://...)");
+
+      btn.textContent = "Creating...";
+      btn.disabled = true;
+
+      try {
+        const res = await fetch(`${API_URL}/api/shorten`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "X-Admin-Pin": getPin()
+          },
+          body: JSON.stringify({ target, alias, title })
+        });
+        const data = await res.json();
+
+        if (data.error) {
+          alert(data.error);
+        } else {
+          const shortUrl = `${window.location.origin}/${data.id}`;
+          navigator.clipboard.writeText(shortUrl);
+          alert(`✅ Created & Copied:\n${shortUrl}`);
+          document.getElementById("targetUrl").value = "";
+          document.getElementById("linkTitle").value = "";
+          document.getElementById("customAlias").value = "";
+          await loadDashboard();
+        }
+      } finally {
+        btn.textContent = "Create & Copy Short Link";
+        btn.disabled = false;
+      }
+    }
+
+    async function deleteLink(id) {
+      if (!confirm(`Delete short link /${id}?`)) return;
+      await fetch(`${API_URL}/api/delete?id=${encodeURIComponent(id)}`, {
+        method: "DELETE",
+        headers: { "X-Admin-Pin": getPin() }
+      });
+      await loadDashboard();
+    }
+
+    function copyText(text) {
+      navigator.clipboard.writeText(text);
+      alert("Copied: " + text);
+    }
+
+    function renderLinks() {
+      const q = document.getElementById("searchBox").value.toLowerCase();
+      const container = document.getElementById("linksContainer");
+
+      const filtered = allLinks.filter(item =>
+        (item.title || "").toLowerCase().includes(q) ||
+        (item.id || "").toLowerCase().includes(q) ||
+        (item.url || "").toLowerCase().includes(q)
+      );
+
+      if (!filtered.length) {
+        container.innerHTML = `<p style="color:#6b7280;font-size:0.85rem;text-align:center;padding:16px;">No links found.</p>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map(item => {
+        const shortUrl = `${window.location.origin}/${item.id}`;
+        return `
+          <div class="link-item">
+            <div class="link-top">
+              <div class="link-title">${item.title} <span style="color:#6b7280;font-weight:400;font-size:0.75rem;">• ${item.created || ""}</span></div>
+              <span class="click-badge">👆 ${item.clicks || 0} clicks</span>
+            </div>
+            <a class="short-href" href="${shortUrl}" target="_blank">${shortUrl}</a>
+            <div class="orig-url">${item.url}</div>
+            <div class="actions">
+              <button class="act-btn copy-act" onclick="copyText('${shortUrl}')">📋 Copy Link</button>
+              <button class="act-btn del-act" onclick="deleteLink('${item.id}')">🗑️ Delete</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    if (getPin()) loadDashboard();
+  </script>
+</body>
+  </html>
+            
