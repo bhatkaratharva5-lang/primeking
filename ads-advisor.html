@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ads Advisor • PrimeKing Link</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: #050507; color: #f3f4f6; min-height: 100vh; padding: 20px 16px; }
+    .container { max-width: 500px; margin: 0 auto; }
+    .back { display: inline-block; margin-bottom: 14px; color: #9ca3af; text-decoration: none; font-size: 0.85rem; }
+    .card {
+      background: #0e1017; border: 1px solid rgba(0, 240, 255, 0.25);
+      border-radius: 18px; padding: 22px;
+    }
+    h1 { font-size: 1.35rem; color: #00f0ff; margin-bottom: 6px; }
+    p.sub { font-size: 0.85rem; color: #9ca3af; margin-bottom: 16px; }
+    label { display: block; font-size: 0.84rem; color: #d1d5db; margin: 12px 0 6px; }
+    select, input[type="range"] {
+      width: 100%; background: #07090d; color: #fff;
+      border: 1px solid #262b38; border-radius: 10px; padding: 10px; font-size: 0.92rem;
+    }
+    input[type="range"] { padding: 0; accent-color: #00f0ff; }
+    .val-row { display: flex; justify-content: space-between; font-size: 0.88rem; font-weight: 700; color: #00f0ff; margin-top: 4px; }
+    .result-box {
+      margin-top: 20px; background: rgba(0, 240, 255, 0.08);
+      border: 1px solid rgba(0, 240, 255, 0.35); border-radius: 14px; padding: 16px;
+    }
+    .earn-amount { font-size: 1.7rem; font-weight: 800; color: #22c55e; margin: 4px 0 10px; }
+    .advice-item { font-size: 0.84rem; line-height: 1.45; background: rgba(0,0,0,0.35); padding: 10px; border-radius: 10px; margin-top: 8px; }
+    .advice-item strong { color: #00f0ff; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <a class="back" href="/">← Back to Dashboard</a>
+
+    <div class="card">
+      <h1>⚡ Smart Ads Advisor</h1>
+      <p class="sub">Estimate potential ad revenue & plan your growth strategy.</p>
+
+      <label for="platform">Platform Type</label>
+      <select id="platform" onchange="calculateAds()">
+        <option value="telegram">Telegram Channel (Views / Day)</option>
+        <option value="website">Shortener / Redirect Page (Views / Day)</option>
+      </select>
+
+      <label for="niche">Niche</label>
+      <select id="niche" onchange="calculateAds()">
+        <option value="deals">Loot Deals & Shopping</option>
+        <option value="movies">Movies & Entertainment</option>
+        <option value="tech">Tech & Web Tools</option>
+      </select>
+
+      <label for="views">Daily Views</label>
+      <input type="range" id="views" min="500" max="100000" step="500" value="5000" oninput="calculateAds()" />
+      <div class="val-row">
+        <span>500</span>
+        <span id="viewsDisplay">5,000 / day</span>
+        <span>100K</span>
+      </div>
+
+      <div class="result-box">
+        <div style="font-size:0.78rem;color:#9ca3af;">ESTIMATED MONTHLY POTENTIAL</div>
+        <div class="earn-amount" id="earnings">₹3,000 – ₹7,500</div>
+        <div class="advice-item" id="adviceText"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function calculateAds() {
+      const platform = document.getElementById("platform").value;
+      const niche = document.getElementById("niche").value;
+      const views = parseInt(document.getElementById("views").value, 10);
+
+      document.getElementById("viewsDisplay").textContent = views.toLocaleString("en-IN") + " / day";
+
+      const mult = { deals: 1.5, movies: 1.2, tech: 1.7 };
+      const base = { telegram: 25, website: 45 };
+      const monthly = ((views * 30) / 1000) * base[platform] * mult[niche];
+
+      document.getElementById("earnings").textContent =
+        `₹${Math.round(monthly * 0.75).toLocaleString("en-IN")} – ₹${Math.round(monthly * 1.45).toLocaleString("en-IN")}`;
+
+      const tips = {
+        deals: "<strong>Best Strategy:</strong> Grow subscribers first, then plug in EarnKaro & Amazon Associates links once you hit 500+ daily active clickers.",
+        movies: "<strong>Best Strategy:</strong> Use PrimeKing Link redirects to cross-promote your Loot Deals channel and enable Monetag from your Dashboard later.",
+        tech: "<strong>Best Strategy:</strong> Evergreen calculators & web utilities attract organic search visitors ideal for display ads."
+      };
+      document.getElementById("adviceText").innerHTML = tips[niche];
+    }
+    calculateAds();
+  </script>
+  <script src="/my-ads.js"></script>
+</body>
+        </html>
+        
