@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Step 2/2 • PrimeKing Link</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: #050507; color: #fff; text-align: center; padding: 20px 16px; }
+    .container {
+      max-width: 480px; margin: 40px auto; background: #0e1017;
+      border: 1px solid #222736; border-radius: 18px; padding: 28px 20px;
+    }
+    .step-badge {
+      display: inline-block; font-size: 0.72rem; font-weight: 800;
+      padding: 4px 10px; border-radius: 999px;
+      background: rgba(34, 197, 94, 0.15); color: #22c55e; margin-bottom: 10px;
+    }
+    h3 { font-size: 1.3rem; color: #00f0ff; margin-bottom: 6px; }
+    p.sub { color: #9ca3af; font-size: 0.88rem; margin-bottom: 16px; }
+    .timer-circle {
+      width: 78px; height: 78px; border-radius: 50%;
+      border: 3px solid #22c55e; display: flex; align-items: center; justify-content: center;
+      font-size: 1.7rem; font-weight: 800; color: #22c55e; margin: 18px auto;
+      box-shadow: 0 0 20px rgba(34, 197, 94, 0.2);
+    }
+    .unlock-btn {
+      display: none; width: 100%; padding: 14px; margin-top: 14px;
+      background: #22c55e; color: #050507; font-weight: 800; font-size: 1rem;
+      border-radius: 12px; text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <span class="step-badge">STEP 2 OF 2 • FINAL UNLOCK</span>
+    <h3>👑 PrimeKing Link</h3>
+    <p class="sub" id="statusText">Almost there! Generating your final destination link...</p>
+
+    <div class="timer-circle" id="timer">5</div>
+    <a id="goBtn" class="unlock-btn" href="#">🚀 Get Final Link →</a>
+  </div>
+
+  <script>
+    const API_URL = "primeking-api.bhatkaratharva5.workers.dev"; // Same Worker URL
+    const id = new URLSearchParams(window.location.search).get("id");
+    const timerEl = document.getElementById("timer");
+    const btnEl = document.getElementById("goBtn");
+    const statusEl = document.getElementById("statusText");
+
+    async function unlockFinal() {
+      if (!id) {
+        statusEl.textContent = "Invalid session. Please open the short link again.";
+        timerEl.style.display = "none";
+        return;
+      }
+
+      try {
+        const res = await fetch(`${API_URL}/api/get?id=${encodeURIComponent(id)}`);
+        const data = await res.json();
+
+        if (!data.url) {
+          statusEl.textContent = "This short link does not exist or was removed.";
+          timerEl.style.display = "none";
+          return;
+        }
+
+        let sec = 5;
+        const interval = setInterval(() => {
+          sec--;
+          if (sec > 0) {
+            timerEl.textContent = sec;
+          } else {
+            clearInterval(interval);
+            timerEl.style.display = "none";
+            statusEl.textContent = "✅ Link ready! Tap below to open.";
+            btnEl.href = data.url;
+            btnEl.style.display = "block";
+          }
+        }, 1000);
+      } catch (e) {
+        statusEl.textContent = "Network error loading destination link.";
+        timerEl.style.display = "none";
+      }
+    }
+
+    unlockFinal();
+  </script>
+  <script src="/my-ads.js"></script>
+</body>
+</html>
