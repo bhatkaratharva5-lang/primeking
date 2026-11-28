@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Step 1/2 • PrimeKing Link</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: #050507; color: #fff; text-align: center; padding: 20px 16px; }
+    .container {
+      max-width: 480px; margin: 40px auto; background: #0e1017;
+      border: 1px solid #222736; border-radius: 18px; padding: 28px 20px;
+    }
+    .step-badge {
+      display: inline-block; font-size: 0.72rem; font-weight: 800;
+      padding: 4px 10px; border-radius: 999px;
+      background: rgba(0, 240, 255, 0.15); color: #00f0ff; margin-bottom: 10px;
+    }
+    h3 { font-size: 1.3rem; color: #00f0ff; margin-bottom: 6px; }
+    p.sub { color: #9ca3af; font-size: 0.88rem; margin-bottom: 16px; }
+    .timer-circle {
+      width: 78px; height: 78px; border-radius: 50%;
+      border: 3px solid #00f0ff; display: flex; align-items: center; justify-content: center;
+      font-size: 1.7rem; font-weight: 800; color: #00f0ff; margin: 18px auto;
+      box-shadow: 0 0 20px rgba(0, 240, 255, 0.2);
+    }
+    .next-btn {
+      display: none; width: 100%; padding: 14px; margin-top: 14px;
+      background: #00f0ff; color: #050507; font-weight: 800; font-size: 1rem;
+      border-radius: 12px; text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <span class="step-badge">STEP 1 OF 2 • SECURITY CHECK</span>
+    <h3>👑 PrimeKing Link</h3>
+    <p class="sub" id="statusText">Verifying link... Please wait 5 seconds.</p>
+
+    <div class="timer-circle" id="timer">5</div>
+    <a id="nextBtn" class="next-btn" href="#">Verify & Continue (1/2) →</a>
+  </div>
+
+  <script>
+    const pathId = window.location.pathname.replace(/^\/+|\/+$/g, "");
+    const id = new URLSearchParams(window.location.search).get("id") || (pathId && pathId !== "go.html" ? pathId : "");
+    const timerEl = document.getElementById("timer");
+    const btnEl = document.getElementById("nextBtn");
+    const statusEl = document.getElementById("statusText");
+
+    if (!id) {
+      statusEl.textContent = "Invalid or missing short link.";
+      timerEl.style.display = "none";
+    } else {
+      let sec = 5;
+      const interval = setInterval(() => {
+        sec--;
+        if (sec > 0) {
+          timerEl.textContent = sec;
+        } else {
+          clearInterval(interval);
+          timerEl.style.display = "none";
+          statusEl.textContent = "✅ Step 1 complete! Tap below for your final link.";
+          btnEl.href = `/step2.html?id=${encodeURIComponent(id)}`;
+          btnEl.style.display = "block";
+        }
+      }, 1000);
+    }
+  </script>
+  <script src="/my-ads.js"></script>
+</body>
+</html>
