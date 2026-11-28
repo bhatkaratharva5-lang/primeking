@@ -1,0 +1,4 @@
+/ads-advisor /ads-advisor.html 200
+/step2 /step2.html 200
+/go /go.html 200
+/:id /go.html?id=:id 200
